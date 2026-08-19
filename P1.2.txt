@@ -1,0 +1,43 @@
+DECLARE
+   v_name       VARCHAR2(50) := 'iram jahan';       -- Replace with your actual name
+   v_roll_no    NUMBER       := 20;                -- Roll number set to 20
+   v_marks      NUMBER(5,2)  := 432.75;            -- Example: last semester marks out of 500
+   v_percentage NUMBER(5,2);
+   v_dob        DATE         := DATE '2006-11-23'; -- Example DOB, replace with yours
+   v_passed     BOOLEAN;
+BEGIN
+   -- Calculate percentage
+   v_percentage := (v_marks / 500) * 100;
+
+   -- Decide pass/fail (example: pass if percentage >= 40)
+   IF v_percentage >= 40 THEN
+      v_passed := TRUE;
+   ELSE
+      v_passed := FALSE;
+   END IF;
+
+   -- Print details
+   DBMS_OUTPUT.PUT_LINE('Name: ' || v_name);
+   DBMS_OUTPUT.PUT_LINE('Roll Number: ' || v_roll_no);
+   DBMS_OUTPUT.PUT_LINE('Marks: ' || v_marks);
+   DBMS_OUTPUT.PUT_LINE('Percentage: ' || ROUND(v_percentage, 2));
+   DBMS_OUTPUT.PUT_LINE('Date of Birth: ' || TO_CHAR(v_dob, 'DD-MON-YYYY'));
+   DBMS_OUTPUT.PUT_LINE('Today''s Date: ' || TO_CHAR(SYSDATE, 'DD-MON-YYYY'));
+
+   -- Print pass/fail
+   IF v_passed THEN
+      DBMS_OUTPUT.PUT_LINE('Result: PASS');
+   ELSE
+      DBMS_OUTPUT.PUT_LINE('Result: FAIL');
+   END IF;
+END;
+/
+
+output
+Name: iram jahan
+Roll Number: 20
+Marks: 432.75
+Percentage: 86.55
+Date of Birth: 23-NOV-2006
+Today's Date: 18-AUG-2026
+Result: Pass

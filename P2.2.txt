@@ -1,0 +1,44 @@
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_seed NUMBER := 20;
+  v_gross NUMBER := v_seed*50000; -- Example gross salary
+  v_taxable NUMBER;
+  v_tax NUMBER := 0;
+  v_tds NUMBER;
+  v_takehome NUMBER;
+BEGIN
+  v_taxable := v_gross - 75000;
+
+  CASE 
+    WHEN v_taxable <= 300000 THEN v_tax := 0;
+    WHEN v_taxable <= 700000 THEN v_tax := (v_taxable-300000)*0.05;
+    WHEN v_taxable <= 1000000 THEN v_tax := (400000*0.05) + (v_taxable-700000)*0.10;
+    WHEN v_taxable <= 1200000 THEN v_tax := (400000*0.05)+(300000*0.10)+(v_taxable-1000000)*0.15;
+    WHEN v_taxable <= 1500000 THEN v_tax := (400000*0.05)+(300000*0.10)+(200000*0.15)+(v_taxable-1200000)*0.20;
+    ELSE v_tax := (400000*0.05)+(300000*0.10)+(200000*0.15)+(300000*0.20)+(v_taxable-1500000)*0.30;
+  END CASE;
+
+  v_tds := ROUND(v_tax/12);
+  v_takehome := ROUND((v_gross-v_tax)/12);
+
+  DBMS_OUTPUT.PUT_LINE('Gross Salary: '||v_gross);
+  DBMS_OUTPUT.PUT_LINE('Taxable Income: '||v_taxable);
+  DBMS_OUTPUT.PUT_LINE('Total Tax: '||v_tax);
+  DBMS_OUTPUT.PUT_LINE('Monthly TDS: '||v_tds);
+  DBMS_OUTPUT.PUT_LINE('Take-home per month: '||v_takehome);
+
+  IF v_tax=0 THEN
+    DBMS_OUTPUT.PUT_LINE('No tax this year — save more with PPF/ELSS!');
+  END IF;
+END;
+/
+
+output:
+
+Gross Salary: 1000000
+Taxable Income: 925000
+Total Tax: 42500
+Monthly TDS: 3542
+Take-home per month: 79792

@@ -1,0 +1,30 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_roll_no NUMBER := 20;
+  v_p NUMBER;
+  v_rate NUMBER := 9;
+  v_yrs NUMBER := 5;
+  v_r NUMBER; v_n NUMBER;
+  v_emi NUMBER; v_total NUMBER; v_interest NUMBER;
+BEGIN
+  v_p := v_roll_no*10000+50000;
+  v_r := v_rate/12/100;
+  v_n := v_yrs*12;
+
+  v_emi := ROUND(v_p * v_r * POWER(1+v_r,v_n) / (POWER(1+v_r,v_n)-1),2);
+  v_total := v_emi*v_n;
+  v_interest := v_total-v_p;
+
+  DBMS_OUTPUT.PUT_LINE('Principal: '||TO_CHAR(v_p,'99,99,999'));
+  DBMS_OUTPUT.PUT_LINE('EMI: '||TO_CHAR(v_emi,'99,999.99'));
+  DBMS_OUTPUT.PUT_LINE('Total Payment: '||TO_CHAR(v_total,'99,99,999'));
+  DBMS_OUTPUT.PUT_LINE('Interest: '||TO_CHAR(v_interest,'99,99,999'));
+END;
+/
+
+Output:
+Principal:   2,50,000
+EMI:   5,189.59
+Total Payment:	 3,11,375
+Interest:     61,375

@@ -1,0 +1,27 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_roll NUMBER := 20;
+  v_name VARCHAR2(50) := 'Iramjahan';
+  c_bonus_rate CONSTANT NUMBER := 0.1;
+  v_sal NUMBER := 20000 + v_roll*1000;
+  v_bonus NUMBER;
+BEGIN
+  v_bonus := v_sal * c_bonus_rate;
+
+  DBMS_OUTPUT.PUT_LINE('-------------------------------------------');
+  DBMS_OUTPUT.PUT_LINE('| Roll No | Name       | Salary  | Bonus  |');
+  DBMS_OUTPUT.PUT_LINE('-------------------------------------------');
+  DBMS_OUTPUT.PUT_LINE('| '||LPAD(v_roll,7)||' | '||
+                       RPAD(v_name,10)||' | '||
+                       LPAD(v_sal,7)||' | '||
+                       LPAD(v_bonus,6)||' |');
+  DBMS_OUTPUT.PUT_LINE('-------------------------------------------');
+END;
+/
+
+-------------------------------------------
+| Roll No | Name       | Salary  | Bonus  |
+-------------------------------------------
+|      20 | Iramjahan  |   40000 |   4000 |
+-------------------------------------------

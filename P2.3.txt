@@ -1,0 +1,51 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_roll NUMBER := 20;
+  balance NUMBER := v_roll*500+5000;
+  v_choice NUMBER := 1;
+  v_withdraw NUMBER;
+  v_txn_count NUMBER := 0;
+  v_total_withdrawn NUMBER := 0;
+BEGIN
+  LOOP
+    EXIT WHEN v_choice=3 OR balance=0;
+
+    -- Example withdrawal sequence
+    IF v_txn_count=0 THEN v_withdraw := 1000;
+    ELSIF v_txn_count=1 THEN v_withdraw := 500;
+    ELSIF v_txn_count=2 THEN v_withdraw := 2000;
+    ELSE v_choice := 3; -- exit
+    END IF;
+
+    IF v_withdraw<=0 THEN
+      DBMS_OUTPUT.PUT_LINE('Invalid amount.');
+    ELSIF MOD(v_withdraw,100)<>0 THEN
+      DBMS_OUTPUT.PUT_LINE('Amount must be multiple of 100.');
+    ELSIF v_withdraw>10000 THEN
+      DBMS_OUTPUT.PUT_LINE('Max withdrawal per txn is 10000.');
+    ELSIF v_withdraw>balance THEN
+      DBMS_OUTPUT.PUT_LINE('Insufficient balance.');
+    ELSE
+      balance := balance-v_withdraw;
+      v_txn_count := v_txn_count+1;
+      v_total_withdrawn := v_total_withdrawn+v_withdraw;
+      DBMS_OUTPUT.PUT_LINE('Withdrawn: '||v_withdraw||', Balance: '||balance);
+    END IF;
+  END LOOP;
+
+  DBMS_OUTPUT.PUT_LINE('--- Summary ---');
+  DBMS_OUTPUT.PUT_LINE('Transactions: '||v_txn_count);
+  DBMS_OUTPUT.PUT_LINE('Total Withdrawn: '||v_total_withdrawn);
+  DBMS_OUTPUT.PUT_LINE('Closing Balance: '||balance);
+END;
+/
+OUTPUT
+Withdrawn: 1000, Balance: 14000
+Withdrawn: 500, Balance: 13500
+Withdrawn: 2000, Balance: 11500
+Withdrawn: 2000, Balance: 9500
+--- Summary ---
+Transactions: 4
+Total Withdrawn: 5500
+Closing Balance: 9500

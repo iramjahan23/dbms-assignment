@@ -1,0 +1,56 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_salary NUMBER := 100000;   -- monthly salary
+  v_existing NUMBER := 0;      -- existing EMI
+  v_loan NUMBER := 5000000;    -- requested loan
+  v_rate NUMBER := 9;          -- annual %
+  v_tenure NUMBER := 240;      -- months
+  v_r NUMBER; v_emi NUMBER; v_foir NUMBER; v_maxloan NUMBER;
+BEGIN
+  -- FOIR limit
+  v_foir := v_salary*0.40;
+
+  -- EMI formula
+  v_r := v_rate/12/100;
+  v_emi := ROUND(v_loan*v_r*POWER(1+v_r,v_tenure)/(POWER(1+v_r,v_tenure)-1),2);
+
+  -- Max loan allowed
+  v_maxloan := v_salary*60;
+
+  DBMS_OUTPUT.PUT_LINE('--- Loan Checker ---');
+  DBMS_OUTPUT.PUT_LINE('Salary: '||v_salary);
+  DBMS_OUTPUT.PUT_LINE('Requested Loan: '||v_loan);
+  DBMS_OUTPUT.PUT_LINE('EMI: '||v_emi);
+  DBMS_OUTPUT.PUT_LINE('FOIR Limit: '||v_foir);
+  DBMS_OUTPUT.PUT_LINE('Max Loan Allowed: '||v_maxloan);
+
+  IF v_salary<25000 THEN
+    DBMS_OUTPUT.PUT_LINE('Decision: REJECTED (Salary too low)');
+  ELSIF v_loan>v_maxloan THEN
+    DBMS_OUTPUT.PUT_LINE('Decision: REJECTED (Loan exceeds max)');
+  ELSIF v_emi+v_existing>v_foir THEN
+    -- Reduce loan until EMI fits FOIR
+    WHILE v_emi>v_foir LOOP
+      v_loan := v_loan-10000;
+      v_emi := ROUND(v_loan*v_r*POWER(1+v_r,v_tenure)/(POWER(1+v_r,v_tenure)-1),2);
+    END LOOP;
+    DBMS_OUTPUT.PUT_LINE('Decision: CONDITIONAL');
+    DBMS_OUTPUT.PUT_LINE('Approved Loan: '||v_loan);
+    DBMS_OUTPUT.PUT_LINE('Revised EMI: '||v_emi);
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Decision: APPROVED');
+  END IF;
+END;
+/
+
+OUTPUT:
+--- Loan Checker ---
+Salary: 100000
+Requested Loan: 5000000
+EMI: 44986.3
+FOIR Limit: 40000
+Max Loan Allowed: 6000000
+Decision: CONDITIONAL
+Approved Loan: 4440000
+Revised EMI: 39947.83

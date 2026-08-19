@@ -1,0 +1,75 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+    v_att NUMBER := 85;
+    v_theory NUMBER := 65;
+    v_prac NUMBER := 25;
+    v_assign NUMBER := 15;
+
+    v_total NUMBER := 0;
+    v_pct NUMBER := 0;
+    v_grade VARCHAR2(20) := 'N/A';
+    v_result VARCHAR2(30);
+BEGIN
+
+    -- DETAINED / FAIL / PASS logic
+    IF v_att < 40 THEN
+
+        v_result := 'DETAINED';
+
+    ELSIF v_theory < 28 THEN
+
+        v_result := 'FAIL in Theory';
+
+    ELSIF v_prac < 12 THEN
+
+        v_result := 'FAIL in Practical';
+
+    ELSE
+
+        -- Maximum 10 marks from assignment
+        v_total := v_theory + v_prac + LEAST(v_assign, 10);
+
+        v_pct := ROUND(v_total, 2);
+
+        CASE
+            WHEN v_pct >= 75 THEN
+                v_grade := 'DISTINCTION';
+
+            WHEN v_pct >= 60 THEN
+                v_grade := 'FIRST';
+
+            WHEN v_pct >= 50 THEN
+                v_grade := 'SECOND';
+
+            ELSE
+                v_grade := 'PASS';
+        END CASE;
+
+        v_result := 'PASS';
+
+    END IF;
+
+    -- Display Result
+    DBMS_OUTPUT.PUT_LINE('--- LJICA Result ---');
+    DBMS_OUTPUT.PUT_LINE('Attendance: ' || v_att || '%');
+    DBMS_OUTPUT.PUT_LINE('Theory: ' || v_theory || '/70');
+    DBMS_OUTPUT.PUT_LINE('Practical: ' || v_prac || '/30');
+    DBMS_OUTPUT.PUT_LINE('Assignment: ' || v_assign || '/20');
+    DBMS_OUTPUT.PUT_LINE('Total: ' || v_total);
+    DBMS_OUTPUT.PUT_LINE('Percentage: ' || v_pct || '%');
+    DBMS_OUTPUT.PUT_LINE('Grade: ' || v_grade);
+    DBMS_OUTPUT.PUT_LINE('Result: ' || v_result);
+
+END;
+/
+ OUTPUT:
+--- LJ MSCIT Result ---
+Attendance: 85%
+Theory: 65/70
+Practical: 25/30
+Assignment: 15/20
+Total: 100
+Percentage: 100%
+Grade: DISTINCTION
+Result: PASS

@@ -1,0 +1,62 @@
+SET SERVEROUTPUT ON;
+
+-- Create table
+CREATE TABLE employees (
+  employee_id NUMBER PRIMARY KEY,
+  first_name  VARCHAR2(50),
+  salary      NUMBER
+);
+
+-- Insert sample data
+INSERT INTO employees VALUES (101, 'Steven', 17000);
+INSERT INTO employees VALUES (102, 'Neena', 17000);
+INSERT INTO employees VALUES (103, 'Lex', 17000);
+INSERT INTO employees VALUES (104, 'Alexander', 9000);
+INSERT INTO employees VALUES (105, 'Bruce', 6000);
+INSERT INTO employees VALUES (106, 'Iram', 4800);
+INSERT INTO employees VALUES (107, 'Valli', 4800);
+INSERT INTO employees VALUES (108, 'Nancy', 12000);
+COMMIT;
+
+
+DECLARE
+  v_roll_no NUMBER := 20;   -- change as per your roll number
+  v_id NUMBER;
+  v_fname employees.first_name%TYPE;
+  v_sal employees.salary%TYPE;
+BEGIN
+  -- Employee ID seed
+  v_id := 100 + (MOD(v_roll_no, 7));
+
+  -- First test: valid ID
+  BEGIN
+    SELECT first_name, salary
+    INTO v_fname, v_sal
+    FROM employees
+    WHERE employee_id = v_id;
+
+    DBMS_OUTPUT.PUT_LINE('Employee: ' || v_fname || ' earns Rs.' || v_sal || ' per month.');
+  EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+      DBMS_OUTPUT.PUT_LINE('Employee not found — check the ID.');
+  END;
+
+  -- Second test: roll_no itself (likely not found)
+  BEGIN
+    SELECT first_name, salary
+    INTO v_fname, v_sal
+    FROM employees
+    WHERE employee_id = v_roll_no;
+
+    DBMS_OUTPUT.PUT_LINE('Employee: ' || v_fname || ' earns Rs.' || v_sal || ' per month.');
+  EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+      DBMS_OUTPUT.PUT_LINE('Employee not found — check the ID.');
+  END;
+END;
+/
+
+OUTPUT
+
+Employee: Iram earns Rs.4800 per month.
+Employee not found — check the ID.

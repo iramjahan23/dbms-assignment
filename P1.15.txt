@@ -1,0 +1,92 @@
+SET SERVEROUTPUT ON;
+
+-- Remove old tables if they already exist
+BEGIN
+    EXECUTE IMMEDIATE 'DROP TABLE dept_summary';
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE != -942 THEN
+            RAISE;
+        END IF;
+END;
+/
+
+BEGIN
+    EXECUTE IMMEDIATE 'DROP TABLE employees_demo';
+EXCEPTION
+    WHEN OTHERS THEN
+        IF SQLCODE != -942 THEN
+            RAISE;
+        END IF;
+END;
+/
+
+-- Create employees table
+CREATE TABLE employees_demo (
+    employee_id NUMBER(6),
+    employee_name VARCHAR2(50),
+    salary NUMBER(10,2),
+    department_id NUMBER(4)
+);
+
+-- Insert employees for Department 30
+INSERT INTO employees_demo VALUES (1, 'Employee 1', 11000, 30);
+INSERT INTO employees_demo VALUES (2, 'Employee 2', 3100, 30);
+INSERT INTO employees_demo VALUES (3, 'Employee 3', 2500, 30);
+INSERT INTO employees_demo VALUES (4, 'Employee 4', 2600, 30);
+INSERT INTO employees_demo VALUES (5, 'Employee 5', 2600, 30);
+INSERT INTO employees_demo VALUES (6, 'Employee 6', 3100, 30);
+
+COMMIT;
+
+-- Create summary table
+CREATE TABLE dept_summary (
+    department_id NUMBER(4),
+    employee_count NUMBER(4),
+    average_salary NUMBER(10,2),
+    maximum_salary NUMBER(10,2)
+);
+
+-- PL/SQL program
+DECLARE
+    v_roll_no NUMBER := 20;
+    v_dept NUMBER;
+    v_cnt NUMBER;
+    v_avg NUMBER;
+    v_max NUMBER;
+BEGIN
+    v_dept := (MOD(v_roll_no, 6) + 1) * 10;
+
+    SELECT COUNT(*),
+           ROUND(AVG(salary), 2),
+           MAX(salary)
+    INTO v_cnt, v_avg, v_max
+    FROM employees_demo
+    WHERE department_id = v_dept;
+
+    INSERT INTO dept_summary
+    VALUES (v_dept, v_cnt, v_avg, v_max);
+
+    COMMIT;
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Dept ' || v_dept ||
+        ': Count=' || v_cnt ||
+        ', Avg=' || v_avg ||
+        ', Max=' || v_max
+    );
+END;
+/
+
+-- Display table
+SELECT * FROM dept_summary;
+
+Dept 30: Count=6, Avg=4150, Max=11000
+
+DEPARTMENT_ID EMPLOYEE_COUNT AVERAGE_SALARY MAXIMUM_SALARY
+------------- -------------- -------------- --------------
+	   30		   6	       4150	     11000
+
+DEPARTMENT_ID EMPLOYEE_COUNT AVERAGE_SALARY MAXIMUM_SALARY
+------------- -------------- -------------- --------------
+	   30		   6	       4150	     11000

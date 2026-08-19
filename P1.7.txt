@@ -1,0 +1,33 @@
+SET SERVEROUTPUT ON;
+
+<<outer>>
+DECLARE
+  v_city VARCHAR2(30) := 'Modasa'; -- your home city
+  v_num NUMBER := 100;
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Outer Block: ' || v_city || ', Num=' || v_num);
+
+  <<middle>>
+  DECLARE
+    v_city VARCHAR2(30) := 'Ahmedabad'; -- shadowing
+    v_num NUMBER := 200;
+  BEGIN
+    DBMS_OUTPUT.PUT_LINE('Middle Block: ' || v_city || ', Num=' || v_num);
+
+    DECLARE
+      v_num NUMBER := 300;
+    BEGIN
+      DBMS_OUTPUT.PUT_LINE('Inner Block: ' || v_city || ', Num=' || v_num);
+      DBMS_OUTPUT.PUT_LINE('Access Outer City: ' || outer.v_city);
+    END;
+  END;
+
+  DBMS_OUTPUT.PUT_LINE('After Middle Ends: ' || v_city || ', Num=' || v_num);
+END;
+/
+
+Outer Block: Modasa, Num=100
+Middle Block: Ahmedabad, Num=200
+Inner Block: Ahmedabad, Num=300
+Access Outer City: Modasa
+After Middle Ends: Modasa, Num=100

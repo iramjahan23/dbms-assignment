@@ -1,0 +1,31 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_roll_no NUMBER := 20;
+  v_plan NUMBER;
+  c_gst CONSTANT NUMBER := 18;
+  v_gst NUMBER; v_total NUMBER;
+BEGIN
+  CASE MOD(v_roll_no,4)+1
+    WHEN 1 THEN v_plan := 199;
+    WHEN 2 THEN v_plan := 299;
+    WHEN 3 THEN v_plan := 399;
+    WHEN 4 THEN v_plan := 599;
+  END CASE;
+
+  v_gst := v_plan * c_gst/100;
+  v_total := v_plan + v_gst;
+
+  DBMS_OUTPUT.PUT_LINE(RPAD('Plan Price:',15)||TO_CHAR(v_plan,'99,999.99'));
+  DBMS_OUTPUT.PUT_LINE(RPAD('GST @18%:',15)||TO_CHAR(v_gst,'99,999.99'));
+  DBMS_OUTPUT.PUT_LINE(RPAD('Total:',15)||TO_CHAR(v_total,'99,999.99'));
+  DBMS_OUTPUT.PUT_LINE('Validity till: '||TO_CHAR(SYSDATE+28,'DD-MON-YYYY'));
+END;
+/
+
+OUTPUT:
+
+Plan Price:	   199.00
+GST @18%:	    35.82
+Total:		   234.82
+Validity till: 15-SEP-2026

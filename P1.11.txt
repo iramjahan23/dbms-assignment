@@ -1,0 +1,22 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_roll_no NUMBER := 20;
+  v_n NUMBER;
+BEGIN
+  v_n := MOD(v_roll_no,12) + 1;
+
+  DBMS_OUTPUT.PUT_LINE('Today: ' || TO_CHAR(SYSDATE,'Day, DDth Month YYYY'));
+  DBMS_OUTPUT.PUT_LINE('After '||v_n||' months: ' || TO_CHAR(ADD_MONTHS(SYSDATE,v_n),'DD-MON-YYYY'));
+  DBMS_OUTPUT.PUT_LINE('Last day of month: ' || TO_CHAR(LAST_DAY(SYSDATE),'DD-MON-YYYY'));
+  DBMS_OUTPUT.PUT_LINE('Next Monday: ' || TO_CHAR(NEXT_DAY(SYSDATE,'MONDAY'),'DD-MON-YYYY'));
+  DBMS_OUTPUT.PUT_LINE('Days left this month: ' || TRUNC(LAST_DAY(SYSDATE)-SYSDATE));
+END;
+/
+
+Output:
+Today: Tuesday	, 18TH August	 2026
+After 9 months: 18-MAY-2027
+Last day of month: 31-AUG-2026
+Next Monday: 24-AUG-2026
+Days left this month: 13

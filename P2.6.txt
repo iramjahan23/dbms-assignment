@@ -1,0 +1,50 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_food NUMBER := 350;       -- Example food bill
+  v_distance NUMBER := 5;     -- km
+  v_rain CHAR(1) := 'Y';      -- Y/N
+  v_late CHAR(1) := 'N';
+  v_festival CHAR(1) := 'N';
+  v_peak CHAR(1) := 'N';
+  v_first_order CHAR(1) := 'N';
+  v_base NUMBER; v_final NUMBER; v_surcharge NUMBER;
+BEGIN
+  -- Base charge
+  IF v_distance < 3 THEN v_base := 0;
+  ELSIF v_distance <= 8 THEN v_base := 29;
+  ELSIF v_distance <= 15 THEN v_base := 49;
+  ELSE v_base := 79;
+  END IF;
+
+  v_final := v_base;
+
+  -- Surcharges with CASE
+  CASE 
+    WHEN v_rain='Y' THEN v_final := v_final*1.20;
+    WHEN v_late='Y' THEN v_final := v_final*1.15;
+    WHEN v_festival='Y' THEN v_final := v_final*1.10;
+    WHEN v_peak='Y' THEN v_final := v_final*1.10;
+    ELSE NULL;
+  END CASE;
+
+  -- Discounts
+  IF v_food>499 THEN v_final := 0; END IF;
+  IF v_first_order='Y' THEN v_final := v_final*0.5; END IF;
+
+  v_final := ROUND(v_final);
+
+  DBMS_OUTPUT.PUT_LINE('--- Zomato Receipt ---');
+  DBMS_OUTPUT.PUT_LINE('Food Total: Rs.'||v_food);
+  DBMS_OUTPUT.PUT_LINE('Delivery Base: Rs.'||v_base);
+  DBMS_OUTPUT.PUT_LINE('Final Delivery: Rs.'||v_final);
+  DBMS_OUTPUT.PUT_LINE('Grand Total: Rs.'||(v_food+v_final));
+END;
+/
+
+OUTPUT:
+--- Zomato Receipt ---
+Food Total: Rs.350
+Delivery Base: Rs.29
+Final Delivery: Rs.35
+Grand Total: Rs.385

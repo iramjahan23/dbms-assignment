@@ -1,0 +1,33 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_roll_no NUMBER := 20;
+  v_amt NUMBER;
+  v_n500 NUMBER; v_n200 NUMBER; v_n100 NUMBER; v_rem NUMBER;
+BEGIN
+  v_amt := v_roll_no * 137 + 1000;
+
+  v_n500 := TRUNC(v_amt/500);
+  v_rem := MOD(v_amt,500);
+
+  v_n200 := TRUNC(v_rem/200);
+  v_rem := MOD(v_rem,200);
+
+  v_n100 := TRUNC(v_rem/100);
+  v_rem := MOD(v_rem,100);
+
+  DBMS_OUTPUT.PUT_LINE('Amount: '||v_amt);
+  DBMS_OUTPUT.PUT_LINE('500 notes: '||v_n500);
+  DBMS_OUTPUT.PUT_LINE('200 notes: '||v_n200);
+  DBMS_OUTPUT.PUT_LINE('100 notes: '||v_n100);
+  DBMS_OUTPUT.PUT_LINE('Undispensed: '||v_rem);
+END;
+/
+
+output:
+
+Amount: 3740
+500 notes: 7
+200 notes: 1
+100 notes: 0
+Undispensed: 40

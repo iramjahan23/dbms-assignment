@@ -1,0 +1,33 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_roll NUMBER := 20;
+  v_qty NUMBER; v_price NUMBER;
+  v_coupon NUMBER := NULL; -- first run NULL
+  v_gross NUMBER; v_disc NUMBER; v_taxable NUMBER;
+  v_cgst NUMBER; v_sgst NUMBER; v_total NUMBER;
+BEGIN
+  v_qty := MOD(v_roll,5)+2;
+  v_price := v_roll*100+400;
+
+  v_gross := v_qty*v_price;
+  v_disc := v_gross*NVL(v_coupon,0)/100;
+  v_taxable := v_gross-v_disc;
+  v_cgst := v_taxable*0.09;
+  v_sgst := v_taxable*0.09;
+  v_total := ROUND(v_taxable+v_cgst+v_sgst);
+
+  DBMS_OUTPUT.PUT_LINE('--- Kirana Bill ---');
+  DBMS_OUTPUT.PUT_LINE('Qty: '||v_qty||', Price: '||v_price);
+  DBMS_OUTPUT.PUT_LINE('Gross: '||v_gross);
+  DBMS_OUTPUT.PUT_LINE(NVL2(v_coupon,'Coupon applied: '||v_coupon||'%','No coupon'));
+  DBMS_OUTPUT.PUT_LINE('Total: Rs.'||v_total);
+END;
+/
+
+OUTPUT
+--- Kirana Bill ---
+Qty: 2, Price: 2400
+Gross: 4800
+No coupon
+Total: Rs.5664

@@ -1,0 +1,52 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_m1 NUMBER := 100;
+  v_m2 NUMBER := 100;
+  v_m3 NUMBER := 100;
+  v_m4 NUMBER := 100;
+  v_m5 NUMBER := 100;
+  v_total NUMBER;
+  v_pct NUMBER;
+  v_grade VARCHAR2(5);
+  v_result VARCHAR2(20);
+BEGIN
+  v_total := v_m1+v_m2+v_m3+v_m4+v_m5;
+  v_pct := ROUND(v_total/5,2);
+
+  -- Grade using IF-ELSIF
+  IF v_pct >= 90 THEN v_grade := 'A+';
+  ELSIF v_pct >= 80 THEN v_grade := 'A';
+  ELSIF v_pct >= 70 THEN v_grade := 'B';
+  ELSIF v_pct >= 60 THEN v_grade := 'C';
+  ELSIF v_pct >= 50 THEN v_grade := 'D';
+  ELSE v_grade := 'FAIL';
+  END IF;
+
+  -- Nested IF for DETAINED
+  IF v_m1<35 OR v_m2<35 OR v_m3<35 OR v_m4<35 OR v_m5<35 THEN
+    v_result := 'DETAINED';
+  ELSE
+    IF v_pct >= 75 THEN v_result := 'Distinction';
+    ELSIF v_pct >= 60 THEN v_result := 'First Class';
+    ELSIF v_pct >= 50 THEN v_result := 'Second Class';
+    ELSE v_result := 'Pass';
+    END IF;
+  END IF;
+
+  DBMS_OUTPUT.PUT_LINE('--- Grade Card ---');
+  DBMS_OUTPUT.PUT_LINE('Marks: '||v_m1||','||v_m2||','||v_m3||','||v_m4||','||v_m5);
+  DBMS_OUTPUT.PUT_LINE('Total: '||v_total);
+  DBMS_OUTPUT.PUT_LINE('Percentage: '||v_pct);
+  DBMS_OUTPUT.PUT_LINE('Grade: '||v_grade);
+  DBMS_OUTPUT.PUT_LINE('Result: '||v_result);
+END;
+/
+
+output
+--- Grade Card ---
+Marks: 100,100,100,100,100
+Total: 500
+Percentage: 100
+Grade: A+
+Result: Distinction

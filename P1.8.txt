@@ -1,0 +1,27 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_name VARCHAR2(50) := 'Iramjahan';
+  v_roll NUMBER := 20;
+  v_dob DATE := TO_DATE('15-Aug-2005','DD-MON-YYYY'); -- example DOB
+  v_upper VARCHAR2(50);
+  v_first VARCHAR2(50);
+  v_id VARCHAR2(20);
+  v_age NUMBER;
+BEGIN
+  v_upper := UPPER(v_name);
+  v_first := SUBSTR(v_name,1,INSTR(v_name,' ')-1);
+  v_id := 'LJICA' || TO_CHAR(v_dob,'YYYY') || LPAD(v_roll,3,'0');
+  v_age := TRUNC(MONTHS_BETWEEN(SYSDATE,v_dob)/12);
+
+  DBMS_OUTPUT.PUT_LINE('--- Student ID Card ---');
+  DBMS_OUTPUT.PUT_LINE('Name: ' || v_upper);
+  DBMS_OUTPUT.PUT_LINE('ID: ' || v_id);
+  DBMS_OUTPUT.PUT_LINE('Age: ' || v_age);
+END;
+/
+
+--- Student ID Card ---
+Name: IRAMJAHAN
+ID: LJICA2005020
+Age: 21
