@@ -1,0 +1,32 @@
+Q4. A student opens a parameterised cursor as OPEN c_book; without supplying the argument. What error appears, and at which stage - compilation or execution? How does a DEFAULT value in the parameter change this behaviour? 
+
+Error Behavior
+If a parameterized cursor is declared like:
+
+sql
+CURSOR c_book(p_cat VARCHAR2) IS ...
+and you try to open it with:
+
+sql
+OPEN c_book;
+without supplying the required argument, Oracle raises a compilation error:
+
+Code
+PLS-00306: wrong number or types of arguments in call to 'C_BOOK'
+This happens at compile time, not at runtime, because PL/SQL checks the cursor call signature before execution.
+
+✅ Effect of a DEFAULT Value
+If you declare the cursor parameter with a default, e.g.:
+
+sql
+CURSOR c_book(p_cat VARCHAR2 DEFAULT 'Database') IS
+  SELECT book_id, title FROM book WHERE category = p_cat;
+Then you can open it either with an argument:
+
+sql
+OPEN c_book('Networks');
+Or without one:
+
+sql
+OPEN c_book;
+In this case, Oracle substitutes the default 'Database'.

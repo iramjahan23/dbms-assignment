@@ -1,0 +1,24 @@
+Q1. Write a parameterised cursor that accepts a category and displays all books of that category. Accept the category from the user with a substitution variable and test it with Database and Programming. 
+
+ACCEPT category PROMPT 'Enter Category: '
+
+DECLARE
+    CURSOR c_book(p_cat VARCHAR2) IS
+        SELECT title
+        FROM book
+        WHERE UPPER(category)=UPPER(p_cat);
+
+BEGIN
+    FOR r IN c_book('&category') LOOP
+        DBMS_OUTPUT.PUT_LINE(r.title);
+    END LOOP;
+END;
+/
+
+output:
+input: Database
+
+Database System Concepts
+Let Us Learn PL/SQL
+Oracle SQL Handbook
+Advanced DBMS

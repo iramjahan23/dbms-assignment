@@ -1,0 +1,38 @@
+Error Cause:
+The block compiles fine because the cursor declaration is valid.
+
+At runtime, the error ORA‑01001: invalid cursor occurs because you are trying to use cursor attributes (%ROWCOUNT) and CLOSE c_book) on a cursor that was never explicitly opened.
+
+In a cursor FOR loop, Oracle automatically:
+
+Opens the cursor
+
+Fetches rows
+
+Closes it at the end of the loop
+So after the loop finishes, the cursor is already closed.
+
+Therefore:
+
+Line IF c_book%ROWCOUNT = 0 THEN → raises the error (invalid cursor).
+
+Line CLOSE c_book; is also wrong, because the cursor is already closed.
+--------------------------------------------------------------------------------------------------------------------------------
+
+CORRECT CODE:
+
+DECLARE 
+  CURSOR c_book (p_cat VARCHAR2) IS 
+    SELECT book_id, title FROM book WHERE category = p_cat;
+  v_count INTEGER := 0;
+BEGIN 
+  FOR r IN c_book('Database') LOOP 
+    DBMS_OUTPUT.PUT_LINE(r.book_id || ' - ' || r.title); 
+    v_count := v_count + 1;
+  END LOOP; 
+
+  IF v_count = 0 THEN 
+    DBMS_OUTPUT.PUT_LINE('No books found'); 
+  END IF; 
+END;
+/

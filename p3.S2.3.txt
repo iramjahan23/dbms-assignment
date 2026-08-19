@@ -1,0 +1,25 @@
+DECLARE
+    CURSOR c_pub IS
+        SELECT * FROM publisher;
+
+    r c_pub%ROWTYPE;
+
+BEGIN
+    OPEN c_pub;
+
+    LOOP
+        FETCH c_pub INTO r;
+        EXIT WHEN c_pub%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(r.pub_name || ' | ' || r.city || ' | ' || r.country);
+    END LOOP;
+
+    CLOSE c_pub;
+END;
+/
+
+Oxford Press | London | UK
+Tech Bharat Pub | Pune | India
+McGraw Hill | New York | USA
+Vidya Prakashan | Ahmedabad | India
+Pearson Global | Toronto | Canada

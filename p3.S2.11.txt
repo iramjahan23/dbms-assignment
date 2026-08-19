@@ -1,0 +1,31 @@
+DECLARE
+    CURSOR c IS
+        SELECT title, price
+        FROM book
+        ORDER BY price DESC;
+
+    v_title book.title%TYPE;
+    v_price book.price%TYPE;
+
+BEGIN
+    OPEN c;
+
+    LOOP
+        FETCH c INTO v_title, v_price;
+        EXIT WHEN c%NOTFOUND;
+
+        DBMS_OUTPUT.PUT_LINE(c%ROWCOUNT || '. ' ||
+                             v_title || ' | ' || v_price);
+
+        EXIT WHEN c%ROWCOUNT = 5;
+    END LOOP;
+
+    CLOSE c;
+END;
+/
+
+1. Advanced DBMS | 1150
+2. Java Complete Reference | 975
+3. Cloud Computing Essentials | 880
+4. Database System Concepts | 850
+5. Computer Networks | 780

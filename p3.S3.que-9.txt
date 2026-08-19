@@ -1,0 +1,29 @@
+ACCEPT month PROMPT 'Enter Month (1-12): '
+
+Q9. Write a parameterised cursor that accepts a month number (1-12) and lists all books issued in that month of 2026. Use EXTRACT(MONTH FROM issue_date). 
+
+DECLARE
+
+    CURSOR c_month(p_month NUMBER) IS
+        SELECT issue_id,book_id
+        FROM book_issue
+        WHERE EXTRACT(MONTH FROM issue_date)=p_month
+        AND EXTRACT(YEAR FROM issue_date)=2026;
+
+BEGIN
+
+    FOR r IN c_month(&month) LOOP
+        DBMS_OUTPUT.PUT_LINE(r.issue_id||' | '||r.book_id);
+    END LOOP;
+
+END;
+/
+output:
+input: 6
+5001 | 101
+5002 | 104
+5003 | 102
+5004 | 107
+5005 | 111
+5006 | 103
+5007 | 108

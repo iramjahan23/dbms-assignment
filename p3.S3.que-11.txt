@@ -1,0 +1,39 @@
+Q11. Write a parameterised cursor with FOR UPDATE that accepts a category and increases the price of all books in that category by 10 percent using WHERE CURRENT OF. Display the title, old price and new price for each row. 
+
+ACCEPT category PROMPT 'Enter Category: '
+
+DECLARE
+
+    CURSOR c_price(p_cat VARCHAR2) IS
+        SELECT title,price
+        FROM book
+        WHERE category=p_cat
+        FOR UPDATE;
+
+BEGIN
+
+    FOR r IN c_price('&category') LOOP
+
+        UPDATE book
+        SET price=price*1.10
+        WHERE CURRENT OF c_price;
+
+        DBMS_OUTPUT.PUT_LINE(
+            r.title||
+            ' | Old='||r.price||
+            ' | New='||ROUND(r.price*1.10,2)
+        );
+
+    END LOOP;
+
+    COMMIT;
+
+END;
+/
+
+output:
+Input: Programming
+
+Java Complete Reference | Old=975 | New=1072.5
+Python for Beginners | Old=350 | New=385
+Data Structures in C | Old=560 | New=616

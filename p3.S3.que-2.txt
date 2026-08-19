@@ -1,0 +1,23 @@
+Q2. Write a parameterised cursor that accepts a publisher name and lists the title and price of every book published by that publisher. Make the comparison case-insensitive using UPPER().
+ 
+ACCEPT pname PROMPT 'Enter Publisher Name: '
+
+DECLARE
+    CURSOR c_pub(p_name VARCHAR2) IS
+        SELECT b.title,b.price
+        FROM book b
+        JOIN publisher p
+        ON b.pub_id=p.pub_id
+        WHERE UPPER(p.pub_name)=UPPER(p_name);
+
+BEGIN
+    FOR r IN c_pub('&pname') LOOP
+        DBMS_OUTPUT.PUT_LINE(r.title||' | '||r.price);
+    END LOOP;
+END;
+/
+OUTPUT:
+input: Tech Bharat Pub
+
+Let Us Learn PL/SQL | 420.5
+Python for Beginners | 350

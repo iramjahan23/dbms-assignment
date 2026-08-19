@@ -1,0 +1,29 @@
+SET SERVEROUTPUT ON;
+
+BEGIN
+  FOR r IN (
+      SELECT b.title, p.pub_name, p.country
+      FROM book b
+      JOIN publisher p
+      ON b.pub_id = p.pub_id
+  ) LOOP
+
+      DBMS_OUTPUT.PUT_LINE(r.title || ' | ' ||
+                           r.pub_name || ' | ' ||
+                           r.country);
+  END LOOP;
+END;
+/
+output:
+Database System Concepts | McGraw Hill | USA
+Let Us Learn PL/SQL | Tech Bharat Pub | India
+Operating System Design | McGraw Hill | USA
+Java Complete Reference | McGraw Hill | USA
+Python for Beginners | Tech Bharat Pub | India
+Computer Networks | Oxford Press | UK
+Data Structures in C | Vidya Prakashan | India
+Oracle SQL Handbook | Oxford Press | UK
+Software Engineering | Pearson Global | Canada
+Web Technology Basics | Vidya Prakashan | India
+Advanced DBMS | Pearson Global | Canada
+Cloud Computing Essentials | Oxford Press | UK

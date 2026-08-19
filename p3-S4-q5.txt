@@ -1,0 +1,7 @@
+Q5. Complete the comparison table in your journal for Implicit cursor, Explicit (simple) cursor and Parameterised cursor under these headings: who declares it, who opens and closes it, whether it can be reused with different values, and one situation where each is the best choice.
+
+Cursor Type        | Who declares | Who opens/closes | Reusable? | Best use
+-------------------|--------------|------------------|-----------|----------------------------
+Implicit Cursor    | Oracle       | Oracle           | No        | Single SQL (INSERT/UPDATE/DELETE/SELECT INTO)
+Explicit Cursor    | Programmer   | Programmer       | Yes       | Multi-row query with row-by-row control
+Parameterized Cursor | Programmer | Programmer       | Yes (args)| Same query reused with different filter values

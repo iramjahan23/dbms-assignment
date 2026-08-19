@@ -1,0 +1,49 @@
+Q7. Write a block containing two cursors: a simple cursor over PUBLISHER, and a parameterised cursor that accepts a pub_id. Loop over the publishers and, for each one, open the inner cursor to display that publisher's books indented below its name. 
+
+DECLARE
+
+    CURSOR c_pub IS
+        SELECT pub_id,pub_name
+        FROM publisher;
+
+    CURSOR c_book(p_id NUMBER) IS
+        SELECT title
+        FROM book
+        WHERE pub_id=p_id;
+
+BEGIN
+
+    FOR p IN c_pub LOOP
+
+        DBMS_OUTPUT.PUT_LINE(p.pub_name);
+
+        FOR b IN c_book(p.pub_id) LOOP
+            DBMS_OUTPUT.PUT_LINE('   '||b.title);
+        END LOOP;
+
+    END LOOP;
+
+END;
+/
+
+output:
+
+Oxford Press
+Computer Networks
+Oracle SQL Handbook
+Cloud Computing Essentials
+Tech Bharat Pub
+Let Us Learn PL/SQL
+Python for Beginners
+McGraw Hill
+Database System Concepts
+Operating System Design
+Java Complete Reference
+Vidya Prakashan
+Data Structures in C
+Web Technology Basics
+Pearson Global
+Software Engineering
+Advanced DBMS
+
+

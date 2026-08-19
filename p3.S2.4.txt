@@ -1,0 +1,33 @@
+SET SERVEROUTPUT ON;
+
+DECLARE
+  CURSOR c_book IS 
+    SELECT book_id, title, price 
+    FROM book 
+    WHERE price > 500;
+  v_rec c_book%ROWTYPE;
+BEGIN
+  OPEN c_book;
+  LOOP
+    FETCH c_book INTO v_rec;
+    EXIT WHEN c_book%NOTFOUND;
+
+    -- Table formatted output
+    DBMS_OUTPUT.PUT_LINE(LPAD(c_book%ROWCOUNT,3) || ' | ' ||
+                         RPAD(v_rec.book_id,5) || ' | ' ||
+                         RPAD(v_rec.title,30) || ' | Rs.'||v_rec.price);
+  END LOOP;
+  CLOSE c_book;
+END;
+/
+
+output:
+1 | 101   | Database System Concepts	   | Rs.850
+2 | 103   | Operating System Design	   | Rs.690
+3 | 104   | Java Complete Reference	   | Rs.975
+4 | 106   | Computer Networks		   | Rs.780
+5 | 107   | Data Structures in C	   | Rs.560
+6 | 108   | Oracle SQL Handbook 	   | Rs.640
+7 | 109   | Software Engineering	   | Rs.520
+8 | 111   | Advanced DBMS		   | Rs.1150
+9 | 112   | Cloud Computing Essentials	   | Rs.880

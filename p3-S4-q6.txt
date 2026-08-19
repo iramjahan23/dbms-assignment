@@ -1,0 +1,17 @@
+Q6. Explain with one example each why %FOUND, %NOTFOUND, %ROWCOUNT and %ISOPEN all raise ORA-01001 when used on a cursor that has not been opened - except one of them. Which one, and what does it return instead? 
+
+ORA-01001: invalid cursor
+
+IF c%FOUND THEN ... END IF;
+
+Error: Raises ORA‑01001 if cursor c has not been opened.
+
+Reason: %FOUND depends on the result of the last fetch, which is impossible without an open cursor.
+
+IF c%NOTFOUND THEN ... END IF;
+
+DBMS_OUTPUT.PUT_LINE(c%ROWCOUNT);
+
+IF c%ISOPEN THEN ... END IF;
+
+

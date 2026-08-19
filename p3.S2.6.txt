@@ -1,0 +1,33 @@
+DECLARE
+    CURSOR c_book IS
+        SELECT title, price, stock
+        FROM book;
+
+    total NUMBER := 0;
+    value NUMBER;
+
+BEGIN
+    FOR r IN c_book LOOP
+        value := r.price * r.stock;
+        total := total + value;
+
+        DBMS_OUTPUT.PUT_LINE(r.title || ' = ' || value);
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('Grand Total = ' || total);
+END;
+/
+output:
+Database System Concepts = 10200
+Let Us Learn PL/SQL = 1682
+Operating System Design = 5520
+Java Complete Reference = 14625
+Python for Beginners = 1050
+Computer Networks = 4680
+Data Structures in C = 1120
+Oracle SQL Handbook = 5760
+Software Engineering = 3640
+Web Technology Basics = 295
+Advanced DBMS = 5750
+Cloud Computing Essentials = 3520
+Grand Total = 57842

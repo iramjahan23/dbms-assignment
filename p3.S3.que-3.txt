@@ -1,0 +1,25 @@
+Q3. Write a cursor that takes two parameters, a minimum and a maximum price, and displays all books whose price falls in that range. Test it with 300 and 700. 
+ACCEPT min PROMPT 'Minimum Price: '
+ACCEPT max PROMPT 'Maximum Price: '
+
+DECLARE
+    CURSOR c_price(p_min NUMBER,p_max NUMBER) IS
+        SELECT title,price
+        FROM book
+        WHERE price BETWEEN p_min AND p_max;
+
+BEGIN
+    FOR r IN c_price(&min,&max) LOOP
+        DBMS_OUTPUT.PUT_LINE(r.title||' | '||r.price);
+    END LOOP;
+END;
+/
+output:
+input: 300 and 700
+
+Let Us Learn PL/SQL | 420.5
+Operating System Design | 690
+Python for Beginners | 350
+Data Structures in C | 560
+Oracle SQL Handbook | 640
+Software Engineering | 520

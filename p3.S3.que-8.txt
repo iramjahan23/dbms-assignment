@@ -1,0 +1,33 @@
+Q8. Write a parameterised cursor that accepts a country and displays all publishers from that country. If the parameter matches no publisher, display 'No publisher found in <country>'. Use a BOOLEAN flag - explain in a comment why %ROWCOUNT cannot be checked after a cursor FOR loop has ended. 
+
+ACCEPT country PROMPT 'Country: '
+
+DECLARE
+
+    CURSOR c_country(p_country VARCHAR2) IS
+        SELECT pub_name
+        FROM publisher
+        WHERE UPPER(country)=UPPER(p_country);
+
+    found BOOLEAN:=FALSE;
+
+BEGIN
+
+    FOR r IN c_country('&country') LOOP
+        found:=TRUE;
+        DBMS_OUTPUT.PUT_LINE(r.pub_name);
+    END LOOP;
+
+    IF NOT found THEN
+        DBMS_OUTPUT.PUT_LINE('No publisher found in &country');
+    END IF;
+
+    -- %ROWCOUNT cannot be checked after a cursor FOR loop
+    -- because Oracle closes the cursor automatically.
+
+END;
+/
+output: 
+input: india
+Tech Bharat Pub
+Vidya Prakashan

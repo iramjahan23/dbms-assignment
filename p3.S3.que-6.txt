@@ -1,0 +1,27 @@
+Q6. Write a parameterised cursor that accepts a member id and lists every book that member has ever issued, along with the issue date. Use a three-table join. 
+
+ACCEPT mid PROMPT 'Member ID: '
+
+DECLARE
+    CURSOR c_issue(p_mid NUMBER) IS
+        SELECT b.title,bi.issue_date
+        FROM book_issue bi
+        JOIN book b
+        ON bi.book_id=b.book_id
+        JOIN lib_member m
+        ON bi.member_id=m.member_id
+        WHERE m.member_id=p_mid;
+
+BEGIN
+    FOR r IN c_issue(&mid) LOOP
+        DBMS_OUTPUT.PUT_LINE(r.title||' | '||
+                             TO_CHAR(r.issue_date,'DD-MON-YYYY'));
+    END LOOP;
+END;
+/
+
+output:
+
+input: 1
+Database System Concepts | 01-JUN-2026
+Data Structures in C | 10-JUN-2026

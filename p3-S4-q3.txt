@@ -1,0 +1,27 @@
+Q3] What will the following block print, and why does the second PUT_LINE show a different number from the first? Predict the output before running it. 
+DECLARE 
+ CURSOR c IS SELECT title FROM book WHERE price > 600; 
+ v_title book.title%TYPE; 
+BEGIN 
+ OPEN c; 
+ LOOP 
+ FETCH c INTO v_title; 
+ EXIT WHEN c%NOTFOUND; 
+ DBMS_OUTPUT.PUT_LINE(c%ROWCOUNT || ' : ' || v_title); 
+ END LOOP; 
+ DBMS_OUTPUT.PUT_LINE('Final ROWCOUNT = ' || c%ROWCOUNT); 
+ CLOSE c; 
+END; 
+/ 
+
+
+OUTPUT:
+1 : <first book title>
+2 : <second book title>
+3 : <third book title>
+...
+---------------------------------------------
+Why the Numbers Differ
+Inside the loop: %ROWCOUNT reflects the number of rows successfully fetched so far.
+
+After the loop: The last unsuccessful fetch (which triggered EXIT WHEN c%NOTFOUND) still increments %ROWCOUNT by one, even though no row was returned.

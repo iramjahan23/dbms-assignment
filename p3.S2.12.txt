@@ -1,0 +1,30 @@
+DECLARE
+    CURSOR c IS
+        SELECT title, stock
+        FROM book
+        WHERE category = 'Database'
+        FOR UPDATE;
+
+BEGIN
+    FOR r IN c LOOP
+
+        UPDATE book
+        SET stock = stock + 10
+        WHERE CURRENT OF c;
+
+        DBMS_OUTPUT.PUT_LINE(r.title ||
+                             ' | Old=' || r.stock ||
+                             ' | New=' || (r.stock + 10));
+
+    END LOOP;
+
+    COMMIT;
+END;
+/
+
+output:
+
+Database System Concepts | Old=12 | New=22
+Let Us Learn PL/SQL | Old=4 | New=14
+Oracle SQL Handbook | Old=9 | New=19
+Advanced DBMS | Old=5 | New=15

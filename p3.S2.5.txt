@@ -1,0 +1,22 @@
+DECLARE
+    CURSOR c_mem IS
+        SELECT member_name, course, semester
+        FROM lib_member;
+
+BEGIN
+    FOR r IN c_mem LOOP
+        DBMS_OUTPUT.PUT_LINE(c_mem%ROWCOUNT || '. ' ||
+                             UPPER(r.member_name) ||
+                             ' (' || r.course || ' - Sem ' || r.semester || ')');
+    END LOOP;
+END;
+/
+
+1. RIYA SHAH (MSc IT - Sem 1)
+2. ARJUN MEHTA (MSc IT - Sem 3)
+3. NEHA PATEL (MCA - Sem 2)
+4. KARAN JOSHI (MCA - Sem 4)
+5. SNEHA DESAI (BCA - Sem 2)
+6. VIVEK NAIR (MSc IT - Sem 3)
+7. ANANYA RAO (BCA - Sem 5)
+8. MANAV TRIVEDI (MCA - Sem 2)

@@ -1,0 +1,28 @@
+DECLARE
+    cnt NUMBER := 0;
+
+BEGIN
+    FOR r IN (
+        SELECT title, stock
+        FROM book
+        WHERE stock < 5
+    ) LOOP
+
+        cnt := cnt + 1;
+
+        DBMS_OUTPUT.PUT_LINE(r.title || ' | Stock=' ||
+                             r.stock || ' | REORDER');
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('Count=' || cnt);
+END;
+/
+
+output:
+
+Let Us Learn PL/SQL | Stock=4 | REORDER
+Python for Beginners | Stock=3 | REORDER
+Data Structures in C | Stock=2 | REORDER
+Web Technology Basics | Stock=1 | REORDER
+Cloud Computing Essentials | Stock=4 | REORDER
+Count=5

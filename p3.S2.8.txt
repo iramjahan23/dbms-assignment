@@ -1,0 +1,29 @@
+DECLARE
+    CURSOR c_issue IS
+        SELECT issue_id, book_id, issue_date
+        FROM book_issue
+        WHERE return_date IS NULL;
+
+    found BOOLEAN := FALSE;
+
+BEGIN
+    FOR r IN c_issue LOOP
+        found := TRUE;
+
+        DBMS_OUTPUT.PUT_LINE(r.issue_id || ' | ' ||
+                             r.book_id || ' | ' ||
+                             TO_CHAR(r.issue_date,'DD-MON-YYYY'));
+    END LOOP;
+
+    IF NOT found THEN
+        DBMS_OUTPUT.PUT_LINE('All books returned');
+    END IF;
+END;
+/
+OUTPUT:
+5002 | 104 | 03-JUN-2026
+5004 | 107 | 10-JUN-2026
+5006 | 103 | 15-JUN-2026
+5008 | 106 | 01-JUL-2026
+5010 | 112 | 09-JUL-2026
+5012 | 109 | 20-JUL-2026

@@ -1,0 +1,25 @@
+Q4. Write a cursor that accepts a course and a semester and displays all matching members with their join date formatted as DD-MON-YYYY. 
+
+ACCEPT course PROMPT 'Course: '
+ACCEPT sem PROMPT 'Semester: '
+
+DECLARE
+    CURSOR c_mem(p_course VARCHAR2,p_sem NUMBER) IS
+        SELECT member_name,join_date
+        FROM lib_member
+        WHERE course=p_course
+        AND semester=p_sem;
+
+BEGIN
+    FOR r IN c_mem('&course',&sem) LOOP
+        DBMS_OUTPUT.PUT_LINE(r.member_name||' | '||
+                             TO_CHAR(r.join_date,'DD-MON-YYYY'));
+    END LOOP;
+END;
+/
+
+output:
+input: MCA ,2
+
+Neha Patel | 05-FEB-2026
+Manav Trivedi | 09-AUG-2025

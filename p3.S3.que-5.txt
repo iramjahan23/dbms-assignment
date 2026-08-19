@@ -1,0 +1,33 @@
+Q5. Declare a parameterised cursor with a DEFAULT value for its parameter, e.g. CURSOR c (p_cat VARCHAR2 DEFAULT 'Database'). Open it once without an argument and once with the argument 'Networking', and show both outputs. 
+
+DECLARE
+    CURSOR c_book(p_cat VARCHAR2 DEFAULT 'Database') IS
+        SELECT title
+        FROM book
+        WHERE category=p_cat;
+
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Default Category');
+
+    FOR r IN c_book LOOP
+        DBMS_OUTPUT.PUT_LINE(r.title);
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE('Networking Category');
+
+    FOR r IN c_book('Networking') LOOP
+        DBMS_OUTPUT.PUT_LINE(r.title);
+    END LOOP;
+END;
+/
+
+output:
+Default Category
+Database System Concepts
+Let Us Learn PL/SQL
+Oracle SQL Handbook
+Advanced DBMS
+
+Networking Category
+Computer Networks
+Cloud Computing Essentials

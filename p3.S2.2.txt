@@ -1,0 +1,23 @@
+Q2. Rewrite the same program using a cursor FOR loop. In one line of comment, state which steps Oracle performed for you automatically. 
+
+BEGIN
+  -- Oracle automatically opens, fetches and closes the cursor.
+  FOR r IN (SELECT book_id, title, price FROM book) LOOP
+      DBMS_OUTPUT.PUT_LINE(r.book_id || ' | ' || r.title || ' | ' || r.price);
+  END LOOP;
+END;
+/
+
+101 | Database System Concepts | 850
+102 | Let Us Learn PL/SQL | 420.5
+103 | Operating System Design | 690
+104 | Java Complete Reference | 975
+105 | Python for Beginners | 350
+106 | Computer Networks | 780
+107 | Data Structures in C | 560
+108 | Oracle SQL Handbook | 640
+109 | Software Engineering | 520
+110 | Web Technology Basics | 295
+111 | Advanced DBMS | 1150
+112 | Cloud Computing Essentials | 880
+Ready

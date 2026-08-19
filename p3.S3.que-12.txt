@@ -1,0 +1,23 @@
+Q12. Write a parameterised cursor that accepts a single letter and displays all members whose name begins with that letter. Accept the letter from the user and handle both upper and lower case inpu
+
+ACCEPT letter PROMPT 'Enter First Letter: '
+
+DECLARE
+
+    CURSOR c_letter(p_letter VARCHAR2) IS
+        SELECT member_name
+        FROM lib_member
+        WHERE UPPER(member_name)
+        LIKE UPPER(p_letter)||'%';
+
+BEGIN
+
+    FOR r IN c_letter('&letter') LOOP
+        DBMS_OUTPUT.PUT_LINE(r.member_name);
+    END LOOP;
+
+END;
+/
+output:
+input: R
+Riya Shah

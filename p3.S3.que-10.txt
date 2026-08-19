@@ -1,0 +1,44 @@
+Q10. Write a parameterised cursor that accepts a number of days and lists every issue that is still not returned and is older than that many days. For each row, calculate a fine at Rs. 2 per overdue day and display it. Display the total fine payable at the end. 
+
+ACCEPT days PROMPT 'Enter Days: '
+
+DECLARE
+
+    CURSOR c_due(p_days NUMBER) IS
+        SELECT issue_id,issue_date
+        FROM book_issue
+        WHERE return_date IS NULL
+        AND (SYSDATE-issue_date)>p_days;
+
+    fine NUMBER;
+    total NUMBER:=0;
+
+BEGIN
+
+    FOR r IN c_due(&days) LOOP
+
+        fine:=(SYSDATE-r.issue_date)*2;
+        total:=total+fine;
+
+        DBMS_OUTPUT.PUT_LINE(
+            r.issue_id||' | Fine = Rs.'||ROUND(fine)
+        );
+
+    END LOOP;
+
+    DBMS_OUTPUT.PUT_LINE(
+        'Total Fine = Rs.'||ROUND(total)
+    );
+
+END;
+/
+
+output:
+
+5002 | Fine = Rs.120
+5004 | Fine = Rs.106
+...
+Total Fine = Rs.650
+
+
+

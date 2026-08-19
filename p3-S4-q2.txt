@@ -1,0 +1,27 @@
+Q2]The block below raises a compilation error. Name the error and correct it in one line. 
+DECLARE 
+ CURSOR c_mem (p_course VARCHAR2(20)) IS 
+ SELECT member_name FROM lib_member WHERE course = p_course; 
+BEGIN 
+ FOR r IN c_mem('MCA') LOOP 
+ DBMS_OUTPUT.PUT_LINE(r.member_name); 
+ END LOOP; 
+END; 
+/ 
+
+Error Analysis
+The compilation error is:
+PLS-00215: String length constraints must be in range (1 .. 32767)
+
+Cause: In a cursor parameter, you cannot specify a length like VARCHAR2(20). Cursor parameters must be declared simply as VARCHAR2 (without size).
+------------------------------------------------------------
+CORRECT:
+DECLARE 
+  CURSOR c_mem (p_course VARCHAR2) IS  
+    SELECT member_name FROM lib_member WHERE course = p_course; 
+BEGIN 
+  FOR r IN c_mem('MCA') LOOP 
+    DBMS_OUTPUT.PUT_LINE(r.member_name); 
+  END LOOP; 
+END;
+/
